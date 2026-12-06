@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="243" height="28" role="img" aria-label="FOLLOW ON X: @OMBHARATIYA">
+  <clipPath id="c"><rect width="243" height="28" rx="4" fill="#fff"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="117" height="28" fill="#555555"/>
+    <rect x="117" width="126" height="28" fill="#1DA1F2"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,Microsoft YaHei,sans-serif" font-size="11" letter-spacing="0.5">
+    <text x="58.5" y="18">FOLLOW ON X</text>
+    <text x="180.0" y="18" font-weight="bold">@OMBHARATIYA</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="302" height="28" role="img" aria-label="CONNECT ON LINKEDIN: OMBHARATIYA">
+  <clipPath id="c"><rect width="302" height="28" rx="4" fill="#fff"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="185" height="28" fill="#555555"/>
+    <rect x="185" width="117" height="28" fill="#0A66C2"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,Microsoft YaHei,sans-serif" font-size="11" letter-spacing="0.5">
+    <text x="92.5" y="18">CONNECT ON LINKEDIN</text>
+    <text x="243.5" y="18" font-weight="bold">OMBHARATIYA</text>
+  </g>
+</svg>
