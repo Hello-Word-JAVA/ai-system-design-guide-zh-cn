@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/ombharatiya"><img src="assets/badges/github-follow.svg" alt="在 GitHub 上关注"></a>
-  <a href="https://x.com/ombharatiya"><img src="assets/badges/twitter-follow.svg" alt="在 Twitter 上关注"></a>
+  <a href="https://x.com/ombharatiya"><img src="assets/badges/x-account.svg" alt="在 Twitter 上关注"></a>
   <a href="https://linkedin.com/in/ombharatiya"><img src="assets/badges/linkedin-connect.svg" alt="在 LinkedIn 上建立联系"></a>
 </p>
 
@@ -343,7 +343,7 @@ Agentic RAG 将信息检索与智能体循环结合在一起，让系统能够�
 
 <p align="center">
   <a href="https://github.com/ombharatiya"><img src="assets/badges/github-follow.svg" alt="在 GitHub 上关注"></a>
-  <a href="https://x.com/ombharatiya"><img src="assets/badges/twitter-follow.svg" alt="在 Twitter 上关注"></a>
+  <a href="https://x.com/ombharatiya"><img src="assets/badges/x-account.svg" alt="在 Twitter 上关注"></a>
   <a href="https://linkedin.com/in/ombharatiya"><img src="assets/badges/linkedin-connect.svg" alt="在 LinkedIn 上建立联系"></a>
 </p>
 
