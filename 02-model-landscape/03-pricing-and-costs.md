@@ -86,6 +86,10 @@ effective_cost = residency_mult × tier_mult × (
 
 > **最后核验日期：2026 年 11 月 6 日。** 价格变动频繁，请务必随时复查：[OpenAI](https://developers.openai.com/api/docs/pricing)、[Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)、[Google](https://ai.google.dev/gemini-api/docs/pricing)、[xAI](https://docs.x.ai/developers/models)、[DeepSeek](https://api-docs.deepseek.com/quick_start/pricing)、[Mistral](https://mistral.ai/pricing/api)。自 10 月 1 日以来发布或调价的模型行已按该日期对照厂商页面核验；其余第一方行沿用 10 月 1 日的核验结果，其中 xAI 文本模型、DeepSeek Token 价格、Gemini 3.8 Flash、GPT-6 Astra、Opus 及 Fable 价格均未发现变动。标注“沿用（carried over）”的行反映 2026 年 8 月 15 日的核验结果。第三方托管商价格（OpenRouter、Together AI、Fireworks）为各平台自身挂牌价，因供应商而异。
 >
+> **2026 年 11 月 6 日至 12 月 11 日期间的变化（OpenAI 条目核验于 2026 年 12 月 13 日）：**
+> - **Astra 降价 20% 并取消 Flex 层级。** GPT-6.2 Astra（11 月 17 日）与 GPT-6.3 Astra（12 月 11 日）均按每 1M **$8.00 / $40.00** 计费（较 GPT-6 Astra 的 $10 / $50 下调），缓存读取降至 **$0.40**（0.05 倍，低于此前的 $1.00），缓存写入为 $10（30 分钟）或 $20（12 小时）。输入超过 272K 后整个请求按 $16 / $60 计费（缓存读取 $0.80）。Fast 为 $16 / $80，Batch 为 $4 / $20；GPT-6.3 Astra 不支持 Flex 处理，改为提供 2 小时窗口（优惠 30%）与 8 小时窗口（优惠 40%）的后台完成窗口折扣。
+> - **Sol 升级至 6.2 且价格不变。** GPT-6.2 Sol（11 月 17 日）维持 **$2.00 / $10.00** 的主力档位定价（缓存读取 $0.10，超过 272K 为 $4 / $15）。Terra（`gpt-6.1-terra`，$1 / $5）与 Luna（`gpt-6-luna`，$0.10 / $0.50）未进行 `.2` 或 `.3` 版本号升级。
+>
 > **2026 年 11 月 2 日至 11 月 6 日期间的变化：**
 > - **受控访问阶梯迎来新顶配。** GPT-6-Cyber（11 月 5 日）定价为 $20 / $100（缓存读取 $2），是 GPT-6 Astra 的两倍，且不提供 Batch、Flex 或 Fast 费率。
 > - **MAI-Thinking-1 公布定价：** Foundry 上起步价为 $2 / $8 每 1M，但默认配额为 0 TPM。
@@ -105,7 +109,10 @@ effective_cost = residency_mult × tier_mult × (
 #### OpenAI（GPT-6 系列）
 | 模型 | 输入 / 1M | 输出 / 1M | 备注 |
 |------|-----------|-----------|------|
-| **GPT-6 Astra** | $10.00 | $50.00 | 自 2026 年 9 月 3 日起分阶段发布（优先 Daybreak 计划），9 月 5 日上线 API。缓存读取 $1.00，缓存写入 $12.50（30 分钟）或 $25.00（12 小时）。输入超过 272K 后整个请求按 $20 / $75 计费。Batch 与 Flex 为 $5 / $25；Fast 为 $20 / $100；Ultrafast 为 $60 / $300（9 月 29 日 GA）。1.05M 上下文，128K 输出。不支持 `none` effort、temperature、top_p 或 logprobs；工具调用需使用 Responses API。Bedrock 于 9 月 8 日 GA（区域内与地理区域推理为 $11 / $55）；亦已在 Microsoft Foundry GA。 |
+| **GPT-6.3 Astra** (`gpt-6.3-astra`) | $8.00 | $40.00 | 2026 年 12 月 11 日。缓存读取 $0.40（0.05 倍）；缓存写入 $10.00（30 分钟）或 $20.00（12 小时）。输入超过 272K 后整个请求按 $16.00 / $60.00 计费（缓存读取 $0.80）。Fast 为 $16 / $80；Batch 为 $4 / $20；不支持 Flex 处理（后台完成窗口提供 2 小时 7 折与 8 小时 6 折优惠）。区域数据驻留与 FedRAMP 加收 10%（封顶 10%）。1,050,000 Token 上下文（最大输入 922K，最大输出 128K）。支持原生音频与视频 Token 输入及 Persistent Mode（Beta，在 Codex 与 Responses API 中最长支持 24 小时自主执行周期）。亦已上线 Bedrock 与 Microsoft Foundry。 |
+| **GPT-6.2 Astra** (`gpt-6.2-astra`) | $8.00 | $40.00 | 2026 年 11 月 17 日。同为 $8 / $40 基础费率、$0.40 缓存输入以及超过 272K 后 $16 / $60 的计费悬崖。已于 12 月 11 日被同价位的 GPT-6.3 Astra 取代。 |
+| **GPT-6.2 Sol** (`gpt-6.2-sol`) | $2.00 | $10.00 | 2026 年 11 月 17 日。当前现役 Sol 主力档位。缓存读取 $0.10（0.05 倍），缓存写入 $2.50（30 分钟）或 $5.00（12 小时）；超过 272K 为 $4.00 / $15.00。Batch 为 $1 / $5；Fast 为 $4 / $20。1.05M 上下文，128K 输出。 |
+| **GPT-6 Astra** | $10.00 | $50.00 | 自 2026 年 9 月 3 日起分阶段发布（优先 Daybreak 计划），9 月 5 日上线 API；现已被定价 $8 / $40 的 GPT-6.2 与 GPT-6.3 Astra 取代。缓存读取 $1.00，缓存写入 $12.50（30 分钟）或 $25.00（12 小时）。输入超过 272K 后整个请求按 $20 / $75 计费。Batch 与 Flex 为 $5 / $25；Fast 为 $20 / $100；Ultrafast 为 $60 / $300（9 月 29 日 GA）。1.05M 上下文，128K 输出。不支持 `none` effort、temperature、top_p 或 logprobs；工具调用需使用 Responses API。Bedrock 于 9 月 8 日 GA（区域内与地理区域推理为 $11 / $55）；亦已在 Microsoft Foundry GA。 |
 | **GPT-6 Rosalind** (`gpt-6-rosalind`) | $15.00 | $75.00 | 2026 年 10 月 30 日，仅限受信任访问计划（trusted-access program）。缓存读取 $1.50；超过 272K 为 $30 / $112.50。未列出 Batch、Flex 或 Fast 费率。 |
 | **GPT-6-Cyber** (`gpt-6-cyber`) | $20.00 | $100.00 | 2026 年 11 月 5 日，需 Daybreak Red 权限外加单独模型审批、`access_programs.cyber: "daybreak_red"` 参数及 IP 白名单。缓存读取 $2；缓存写入 $25（30 分钟）或 $50（12 小时）。1,050,000 Token 上下文（最大输入 922,000，最大输出 128,000）。仅支持 Chat Completions 和 Responses；无 Batch、长上下文、Flex 或 Fast 费率。 |
 | **GPT-6.1 Sol** | $2.00 | $10.00 | 2026 年 9 月 29 日。缓存读取 $0.10（0.05 倍），缓存写入 $2.50（30 分钟）或 $5.00（12 小时）；超过 272K 为 $4 / $15。Batch 与 Flex 为 $1 / $5；Fast 为 $4 / $20；自 10 月 8 日起 Ultrafast 面向所有 API 用户开放，费率 $12 / $60（超过 272K 为 $24 / $90）。默认 effort 为 `medium`。在 Bedrock 上按 OpenAI 自身生命周期条款提供。 |

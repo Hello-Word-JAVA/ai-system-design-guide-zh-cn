@@ -7,6 +7,8 @@
 > **2026 年 11 月头条（10 月 1 日至 11 月 2 日）：** 10 月填补了 9 月留下的空缺，而新增风险大多集中在计费规则而非基准测试（Benchmark）上。**Anthropic** 发布了 **Claude Haiku 5.5**（10 月 7 日，`claude-haiku-5-5`），定价为每百万 Token $0.10/$0.50，与 GPT-6 Luna 的挂牌价持平；但任何 Prompt 超过 100,000 Token 的请求，其**所有** Token（包括缓存读取）均按 5 倍计费：这是对“Claude 4.6 及后续模型在 1M 上下文内采用统一费率”的首次破例。Anthropic 还将 **Sonnet 5.5 缓存读取价格下调至 $0.10**（0.05 倍），将 **Opus 5.5 快速模式（Fast Mode）** 移出研究预览（10 月 15 日；Opus 4.8 快速模式于 11 月 30 日下线），推出了作为第六大平台的 **Google Cloud 上的 Claude 模型（Anthropic 托管版）**，并发布了 **API 版本 `2026-10-21`**——在该版本下，对任何模型传入任意值的 `temperature`、`top_p` 和 `top_k` 都会返回 400 错误；新版各语言 SDK 主版本已默认发送该版本标头。**OpenAI** 发布了 **GPT-6.1 Terra**（10 月 26 日，$1/$5），重新带回了 Luna/Terra/Sol 三级路由体系；同时推出了受信任访问的 **GPT-6 Rosalind**（10 月 30 日，$15/$75）、**12 小时 Prompt 缓存**（10 月 20 日，写入按输入的 2.5 倍计费）以及 **Decisions API**（10 月 22 日 GA）。OpenAI 还提前约三个月发出通知：剩余的 GPT-4o、GPT-4o-mini、GPT-4.1 与 GPT-4.1-mini 快照及其微调版本将于 2027 年 1 月 14 日关停。**Google** 将 **Gemini 4 Argon** 推进至 GA（10 月 13 日，`gemini-4-argon`），11 月 30 日前定价 $2/$10，12 月 1 日起调整为 $4/$20，仅支持隐式缓存（Implicit Caching）；宣布面向部分 Fairwind 网络防御者推出 **Gemini 4 Carbon**（10 月 28 日），无公开模型 ID；并将 `gemini-3.7-flash` 重路由至 3.8 Flash、将 `gemini-3.5-flash` 重路由至 3.6 Flash（10 月 8 日，记录于其更新日志中），导致固定不变的模型字符串虽然仍能调用，但底层对应的实际模型已经更换。**Meta** 发布了 **Muse Wonder**（10 月 12 日，`muse-wonder-1.0`），这是 Meta Model API 上的闭源旗舰模型，定价与 Opus 5.5 挂牌价相同（每百万 Token $4/$20）；能力更强的 Muse Wonder Full 仅通过 Muse Code 订阅提供，不开放 API。目前仍未推出 Grok 5。开源权重模型迎来了新的许可门槛：**Mistral Large 4**（权重于 10 月 29 日发布）要求任何规模的模型即服务（Model-as-a-Service，MaaS）业务均需单独获取商业授权，而 **Meta Muse Spark Open**（10 月 15 日）则对年收入超过 2000 万美元的 MaaS 业务设置授权限制；此外，阶跃星辰（StepFun）的 Step 5 Preview 权重（约 10 月 15 日）、MiniMax-M3.1-Flash（10 月 23 日）以及 DeepSeek V4.1-Flash-1017（10 月 17 日，MIT 协议）也陆续发布。基准测试再次重置：**Artificial Analysis Intelligence Index v5.0**（10 月 27 日）与 v4.x 不具有可比性，榜单中 Gemini 4 Carbon（59 分，未公开发布）和 Claude Opus 5.5（58 分）位居前列，表现最好的开源权重模型约为 32 分。在 tbench.ai 的 Terminal-Bench 4.0 排行榜（10 月 6 日新增条目）上，Opus 5.5（64.85%）与 Sonnet 5.5（61.82%）现已超越并列 58.18% 的 GPT-6 Astra 与 GPT-6.1 Sol。OpenAI 原定于 10 月 23 日的旧版模型关停已如期执行，而 Claude Sonnet 4.5 仍将于 11 月 30 日在 Claude API 退役（Bedrock 将其保留至 2027 年 4 月 8 日）。
 >
 > **更新（11 月 2 日至 6 日）：** 11 月 2 日，Google 在 Gemini API 上弃用了 `gemini-2.5-pro` 和 `gemini-2.5-flash`，推翻了 9 月“不弃用”的表态；按计划自 12 月 1 日起，它们将分别路由至 `gemini-3.8-flash` 和 `gemini-3.5-flash-lite` 并按目标模型费率计费。同日 Anthropic 发布了消息线程（Message Threads）测试版，并于 11 月 3 日将其文本水印扩展至 Claude Mythos 5、Opus 4.7 和 Sonnet 4.6。11 月 5 日，OpenAI 推出 **GPT-6-Cyber**（$20/$100，需通过 Daybreak Red 准入外加单独的模型审批与 IP 白名单），此前一天刚刚以 GPT Image 2.5 的价格发布了 `gpt-image-2.6-sunburst` 和 `-flare`。月之暗面（Moonshot）于 11 月 4 日以带有 MaaS 条款的自定义协议发布了 **Kimi K3.1 Pro** 权重；腾讯同日发布了完整版 Hy4 并承诺开放权重，但尚未公布日期与协议；Ricursive 采用 Apache 2.0 协议的 Ripple-65B Preview 也已上线，目前尚无独立评测分数。Artificial Analysis 于 11 月 3 日发布了 **Intelligence Index v5.0.1**：Gemini 4 Carbon 60 分、Claude Opus 5.5 59 分、GPT-6 Astra 57 分、GPT-6.1 Sol 55 分；DeepSeek V4.1 Flash 1017（33 分）之所以独自领跑 AA 的开源权重榜，仅仅是因为尽管 K3.1 Pro（46 分）已发布权重，AA 仍将其标记为专有闭源模型。OpenAI 定价页现已明确 GPT-5.6 Sol 的促销价格截至 11 月 30 日，阿里巴巴尚未发布 Qwen4。
+>
+> **OpenAI 更新（11 月 17 日至 12 月 11 日，核验于 2026 年 12 月 13 日）：** OpenAI 在两次密集发布中仅更新了 GPT-6 梯队的顶部两档。11 月 17 日，**GPT-6.2 Astra**（`gpt-6.2-astra`）将 Astra 旗舰费率从 $10/$50 下调 20% 至**每百万 Token $8.00 / $40.00**（缓存输入 $0.40，即 0.05 倍，低于 GPT-6 Astra 的 0.1 倍），同步发布的 **GPT-6.2 Sol**（`gpt-6.2-sol`）则维持 **$2.00 / $10.00** 不变（缓存输入 $0.10）。仅隔 24 天，12 月 11 日发布的 **GPT-6.3 Astra**（`gpt-6.3-astra`）以相同的 $8.00 / $40.00 价格接替 6.2 Astra，新增了原生音频与视频 Token 摄取能力以及 **Persistent Mode（持久模式）**（在 Codex 与 Responses API 中开启 Beta 测试）——该模式以单任务最长可达 24 小时的截止时间（Deadline）驱动自主执行，取代了固定的推理强度（Effort）旋钮。在 Artificial Analysis Intelligence Index v5.0.2 榜单上，GPT-6.3 Astra 在 `max` 强度下取得 64 分（持久推理配置下为 63 分），而 GPT-6.2 Sol 取得 57 分——以仅为 6.3 Astra 四分之一的输入价格追平了 9 月初代 GPT-6 Astra 的得分。OpenAI 对四个层级的版本号采取非对称演进：当前现役主力矩阵为 `gpt-6.3-astra`、`gpt-6.2-sol`、`gpt-6.1-terra`（$1/$5）与 `gpt-6-luna`（$0.10/$0.50）；官方并未发布 `gpt-6.1-luna`、`gpt-6.2-terra`、`gpt-6.2-luna`，也没有推出 `gpt-6.3` 版本的 Sol、Terra 或 Luna。
 
 ## 目录
 
@@ -31,12 +33,12 @@
 
 | 层级 | 特征 | 代表模型 | 适用场景 |
 |------|-----------------|----------|----------|
-| **前沿级（Frontier）** | 最高能力上限；$4/$20 至 $10/$50，或受限准入 | Claude Fable 5.1、GPT-6 Astra、Claude Opus 5.5（$4/$20）、Gemini 4 Argon（12 月 1 日起 $4/$20）、Meta Muse Wonder（$4/$20）；受限准入：Gemini 4 Carbon、GPT-6 Rosalind、GPT-6-Cyber、Claude Mythos 5.1；仅限订阅：Muse Wonder Full | 最难的推理、长程智能体（Long-Horizon Agents）、追求能力上限的编程任务 |
-| **主力级（Workhorse，输入 $1 至 $2）** | 以中档价格提供接近前沿的智能体质量 | Claude Sonnet 5.5、GPT-6.1 Sol、GPT-6 Sol（$2/$10）、GPT-6.1 Terra（$1/$5）、Grok 4.7（$2/$6）、Muse Spark 1.3（$1.25/$4.25） | 生产级智能体、大规模编程、默认路由层级 |
+| **前沿级（Frontier）** | 最高能力上限；$4/$20 至 $10/$50，或受限准入 | GPT-6.3 Astra（$8/$40）、Claude Fable 5.1（$10/$50）、Claude Opus 5.5（$4/$20）、Gemini 4 Argon（12 月 1 日起 $4/$20）、Meta Muse Wonder（$4/$20）；受限准入：Gemini 4 Carbon、GPT-6 Rosalind、GPT-6-Cyber、Claude Mythos 5.1；仅限订阅：Muse Wonder Full | 最难的推理、长程智能体（Long-Horizon Agents）、追求能力上限的编程任务 |
+| **主力级（Workhorse，输入 $1 至 $2）** | 以中档价格提供接近前沿的智能体质量 | Claude Sonnet 5.5、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6 Sol（$2/$10）、GPT-6.1 Terra（$1/$5）、Grok 4.7（$2/$6）、Muse Spark 1.3（$1.25/$4.25） | 生产级智能体、大规模编程、默认路由层级 |
 | **快速/高性价比级（Fast/Efficient）** | 单 Token 成本最低、高吞吐 | GPT-6 Luna、Claude Haiku 5.5（100K Token 以下 Prompt）、Gemini 3.8 Flash、DeepSeek V4.1-Flash | 分类、信息抽取、路由、高并发流式处理 |
-| **上一代模型（仍在服役）** | 特性已被充分摸清，通常在数周内被新代取代 | Claude Opus 5 / Sonnet 5 / Fable 5、Claude Haiku 4.5、GPT-5.6 Sol / Terra / Luna、Claude Opus 4.8、Gemini 3.6 Flash | 看重稳定、已完成充分 Eval 的工作负载 |
+| **上一代模型（仍在服役）** | 特性已被充分摸清，通常在数周内被新代取代 | GPT-6.2 Astra、GPT-6 Astra、Claude Opus 5 / Sonnet 5 / Fable 5、Claude Haiku 4.5、GPT-5.6 Sol / Terra / Luna、Claude Opus 4.8、Gemini 3.6 Flash | 看重稳定、已完成充分 Eval 的工作负载 |
 | **轻量/边缘级（Small/Edge）** | 私有化部署、边缘端、单卡 GPU | Gemma 4（12B、E4B）、Qwen3.8-27B、IBM Granite 4.2、Muse Glimmer 30B | 本地隐私保护、端侧运行、单 GPU 推理服务 |
-| **重度推理级（Reasoning-Heavy）** | 在高推理工作量（Effort）下进行深度内部推理 | GPT-6 Astra（xhigh/max）、Claude Fable 5.1、高 Effort 下的 Claude Opus 5.5、DeepSeek V4.1-Flash（Effort 1-100） | 数学、代码调试、多步逻辑推演 |
+| **重度推理级（Reasoning-Heavy）** | 在高推理工作量（Effort）下进行深度内部推理 | GPT-6.3 Astra（max 或 Persistent Mode）、Claude Fable 5.1、高 Effort 下的 Claude Opus 5.5、DeepSeek V4.1-Flash（Effort 1-100） | 数学、代码调试、多步逻辑推演 |
 
 在 Anthropic 这边，快速层级如今需要留意两档价格：Claude Haiku 5.5 在 100,000 Token 以下的 Prompt 匹配 GPT-6 Luna 的 $0.10/$0.50 定价，超过该阈值则整次请求全部按 5 倍计费，因此实际归属哪个成本层级完全取决于 Prompt 长度。
 
@@ -313,7 +315,37 @@ flowchart LR
 
 **状态：** 仍然可用，但 $3/$15 的定价如今已高于 Sonnet 5.5（$2/$10）。除非你的评测结果（Eval）另有要求，否则建议迁移。
 
-### GPT-6 Astra (OpenAI) - 2026 年 9 月
+### GPT-6.3 Astra (OpenAI) - 2026 年 12 月【新增】
+
+| 属性 | 值 |
+|-----------|-------|
+| 模型 ID | `gpt-6.3-astra` |
+| 上下文窗口 | 1,050,000 tokens（最大输入 922,000，最大输出 128,000）；知识截止日期 2026 年 5 月 18 日 |
+| 输入 / 输出成本 | 每 1M $8.00 / $40.00（输入不超过 272K）；输入超过 272K 时整次请求按 $16.00 / $60.00 计费 |
+| 缓存 | 缓存输入 $0.40（0.05x，超过 272K 为 $0.80）；缓存写入 $10.00（30 分钟 TTL）或 $20.00（12 小时 TTL） |
+| 服务层级 | Fast 为 2 倍价（$16.00 / $80.00，缓存 $0.80）；Batch API 享 5 折（$4.00 / $20.00，缓存 $0.20）；不支持 Flex 处理。后台完成窗口（Background Completion Windows）在标准费率基础上提供 7 折（2 小时窗口）或 6 折（8 小时窗口）优惠。区域数据驻留与 FedRAMP 端点加收 10%（两者同时适用时封顶加收 10%） |
+| 多模态 | 文本、图像，以及原生音频与视频 Token 摄取（首款无需外部语音转写或抽帧即可直接处理音频与多帧视频的 Astra 模型） |
+| 推理与持久模式 | 标准推理强度档位外加 **Persistent Mode（持久模式）**（在 Codex 与 Responses API 中开启 Beta 测试），以单任务最长可达 24 小时的截止时间（Deadline）驱动自主执行，取代固定的推理强度旋钮 |
+| 可用性 | OpenAI API（`v1/responses` 与 `v1/chat/completions`）、Codex、ChatGPT（Plus、Pro、Business、Enterprise 的 Work 与 Codex 视图，使用额度上限提升约 3 倍）、Amazon Bedrock、Microsoft Foundry |
+| 基准测试 | OpenAI 官方报告：Terminal-Bench 4.1 达 67.3%（单任务平均成本 $4.40）、Terminal-Bench-Science 0.1 达 78.9%、Vals Index v2.3 达 71.7%、Vals Code Migration v1.1 达 89.6%、LVBench 达 90.6%、Sandbox Bench 网络安全目标解决率在标准推理下为 29.5%、在 Persistent Mode 下达 40.9%。独立评测：Artificial Analysis Intelligence Index v5.0.2 在 `max` 强度下得分 64（总榜第二，单任务平均约 $6.13、耗时 12.5 分钟），持久推理配置下得分 63 |
+| 发布时间 | 2026 年 12 月 11 日 |
+
+**模型定位：** OpenAI 新一代旗舰推理模型，延续了 11 月 17 日 GPT-6.2 Astra 引入的 $8/$40 降价幅度，同时补齐了原生音视频 Token、Standard 与 Fast API 层级 25% 的推理提速（厂商自报）以及 Persistent Mode。有三项生产级细节尤为关键。第一，**Persistent Mode** 将长周期循环控制移入厂商原生运行框架（Harness）内部：开发者不再需要逐轮推进模型，而是直接向 Codex 或 Responses API 指定最长 24 小时的截止时间，由模型自主完成迭代构建、运行测试与备选路径探索。第二，**6.3 Astra 取消了 Flex 层级**；对延迟不敏感的非批处理任务改用后台完成窗口（2 小时窗口享 7 折、8 小时窗口享 6 折），而非此前一刀切 5 折的 Flex 层级。第三，0.05 倍的缓存读取系数（每 1M $0.40，较 9 月版 GPT-6 Astra 的 $1.00 大幅降低）使长上下文缓存密集型 Agent 循环的经济性大幅贴近中端梯队——前提是将 Prompt 控制在 272K 整单计费悬崖以下。
+
+### GPT-6.2 Astra 与 GPT-6.2 Sol (OpenAI) - 2026 年 11 月【新增】
+
+| 属性 | 值 |
+|-----------|-------|
+| 模型 ID | `gpt-6.2-astra`（已于 12 月 11 日被 `gpt-6.3-astra` 取代）、`gpt-6.2-sol`（当前现役 Sol 主力档位） |
+| 上下文窗口 | 1,050,000 tokens（最大输出 128K） |
+| 6.2 Astra 定价 | 每 1M $8.00 / $40.00；缓存输入 $0.40（0.05x）；缓存写入 $10.00（30 分钟）或 $20.00（12 小时）；输入超过 272K 为 $16.00 / $60.00（缓存 $0.80）；Batch $4 / $20；Fast $16 / $80 |
+| 6.2 Sol 定价 | 每 1M $2.00 / $10.00（与 6.1 Sol 持平）；缓存输入 $0.10（0.05x）；缓存写入 $2.50（30 分钟）或 $5.00（12 小时）；输入超过 272K 为 $4.00 / $15.00；Batch $1 / $5；Fast $4 / $20 |
+| 基准测试 | 独立评测：Artificial Analysis Intelligence Index 中 GPT-6.2 Astra（`max`）得分 62，GPT-6.2 Sol（`max`）得分 57 |
+| 发布时间 | 2026 年 11 月 17 日 |
+
+**关键意义：** GPT-6.2 Astra 将旗舰档位定价从 $10/$50 下调至 $8/$40，并将 Astra 缓存读取折扣从 0.1x 降至 0.05x；不过对于新建系统，GPT-6.3 Astra 已在完全相同的价目表下取代了它。**GPT-6.2 Sol 仍是当前现役的 $2/$10 主力模型**，因为 12 月 11 日的更新仅涉及 Astra。在 Artificial Analysis 指数（`max` 强度）上，GPT-6.2 Sol 拿下 57 分，以初代 9 月版 GPT-6 Astra 首发价五分之一的价格追平了当时的旗舰能力上限分数。更新模型路由器时请务必留意非对称的模型 ID：OpenAI 并未发布 6.1 或 6.2 版的 Luna、6.2 版的 Terra，也没有发布 6.3 版的 Sol、Terra 或 Luna，因此当前 OpenAI 四级路由表的标准组合为 `gpt-6.3-astra`、`gpt-6.2-sol`、`gpt-6.1-terra` 与 `gpt-6-luna`。
+
+### GPT-6 Astra (OpenAI) - 2026 年 9 月（已被 GPT-6.2 与 GPT-6.3 Astra 取代）
 
 | 属性 | 值 |
 |-----------|-------|
@@ -365,7 +397,7 @@ flowchart LR
 
 **模型定位：** 补齐了 OpenAI 在 9 月跳过的中间档位，价格仅为 GPT-6.1 Sol 和 Claude Sonnet 5.5 的一半，也是其所替代的 GPT-5.6 Terra（$2/$12）的一半。在 AA v5.0（全员 max 强度）上，它仅落后 GPT-6.1 Sol 4 分、落后 Sonnet 5.5 3 分。需要注意的陷阱是推理强度（effort）：AA 在默认 `medium` 下给它的评分是 38，而在 `max` 下是 51，这意味着亮眼的榜单分数需要付出 max 级推理 token 的代价。与 Astra 一样，它在 OpenAI《准备框架》下被评为网络安全“严重”等级，因此将安全相关任务路由至此模型前需先核查使用条款。对于路由器（router）而言，它是显而易见的“先试 Terra 再升级 Sol”节点；只要能通过你的 Eval，它就是比 Sol 更经济的默认 Agent 流量承载模型。
 
-### GPT-6.1 Sol (OpenAI) - 2026 年 9 月
+### GPT-6.1 Sol (OpenAI) - 2026 年 9 月（已被 GPT-6.2 Sol 取代）
 
 | 属性 | 值 |
 |-----------|-------|
@@ -1378,6 +1410,8 @@ GPQA Diamond 已趋于饱和（Astra 约 96%），因此不再能有效区分前
 - Anthropic 模型概览：https://platform.claude.com/docs/en/about-claude/models/overview
 - Anthropic 模型弃用公告：https://platform.claude.com/docs/en/about-claude/model-deprecations
 - OpenAI 平台模型：https://developers.openai.com/api/docs/models
+- OpenAI GPT-6.3 Astra 发布公告：https://openai.com/index/introducing-gpt-6-3-astra/
+- OpenAI GPT-6.2 Astra 与 Sol 上线公告：https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531
 - OpenAI 定价与弃用公告：https://developers.openai.com/api/docs/pricing 与 https://developers.openai.com/api/docs/deprecations
 - Google AI 模型与更新日志：https://ai.google.dev/gemini-api/docs/models 与 https://ai.google.dev/gemini-api/docs/changelog
 - Meta Llama：https://www.llama.com/
@@ -1387,6 +1421,7 @@ GPQA Diamond 已趋于饱和（Astra 约 96%），因此不再能有效区分前
 - Mistral AI：https://docs.mistral.ai/models/
 - Anthropic API 版本 2026-10-21 迁移指南：https://platform.claude.com/docs/en/api/migration-2026-10-21
 - Artificial Analysis 排行榜与 Intelligence Index 方法论：https://artificialanalysis.ai/leaderboards/models 与 https://artificialanalysis.ai/methodology/intelligence-benchmarking
+- Artificial Analysis 对 GPT-6.3 Astra 的评测分析：https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence
 - Terminal-Bench 4.0：https://www.tbench.ai/news/terminal-bench-4-0 与排行榜 https://www.tbench.ai/leaderboard/terminal-bench/4.0
 - Scale SWE-Bench Pro v2：https://labs.scale.com/blog/swe-bench-pro-v2
 - ARC Prize 对 GPT-6 Astra 的评测：https://arcprize.org/blog/astra

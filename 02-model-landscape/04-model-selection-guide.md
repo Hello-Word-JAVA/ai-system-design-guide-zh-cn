@@ -22,16 +22,16 @@
 ```mermaid
 flowchart TD
     A["新工作负载"] --> B{"你的 Eval 显示高推理强度下的<br/>Opus 5.5 仍不达标吗？"}
-    B -- 是 --> C["能力上限：<br/>Claude Fable 5.1 或 GPT-6 Astra<br/>$10 / $50"]
+    B -- 是 --> C["能力上限：<br/>GPT-6.3 Astra（$8 / $40）或<br/>Claude Fable 5.1（$10 / $50）"]
     B -- 否 --> D{"必须使用开源权重<br/>或部署在自建 VPC 内吗？"}
     D -- 是 --> E["DeepSeek V4.1-Flash-1017、GLM-5.3-Flash、<br/>MiMo-V2.6、Hy4 preview（检查许可证限制）"]
     D -- 否 --> F{"Agentic 编程或<br/>长周期（Long-Horizon）Agent？"}
-    F -- 是 --> G["Claude Opus 5.5（$4 / $20）；<br/>大规模集群可选 Sonnet 5.5 或 GPT-6.1 Sol（$2 / $10）"]
+    F -- 是 --> G["Claude Opus 5.5（$4 / $20）；<br/>大规模集群可选 Sonnet 5.5 或 GPT-6.2 Sol（$2 / $10）"]
     F -- 否 --> H{"Prompt 是否经常<br/>超过 100K Token？"}
     H -- 是 --> I["Sonnet 5.5 或 Opus 5.5（1M 内均一价格；勿选 Haiku 5.5）、<br/>272K 以下的 GPT-6 系列模型，或采用上下文压缩（Compaction）/ RAG"]
     H -- 否 --> J{"高并发、<br/>成本优先？"}
     J -- 是 --> K["GPT-6 Luna 或 Claude Haiku 5.5（$0.10 / $0.50）；<br/>Gemini 3.8 Flash（按 $1.50 / $7.50 做预算）"]
-    J -- 否 --> L["默认首选：GPT-6.1 Terra（$1 / $5），<br/>或 Claude Sonnet 5.5 / GPT-6.1 Sol（$2 / $10）"]
+    J -- 否 --> L["默认首选：GPT-6.1 Terra（$1 / $5），<br/>或 Claude Sonnet 5.5 / GPT-6.2 Sol（$2 / $10）"]
 ```
 
 2026 年 9 月有两项变化改变了这棵决策树。Anthropic 现建议客户直接从 **Opus 5.5** 起步——其价格仅为 Fable 5.1 的 40%，且在 Anthropic 自家发布表中的 Agentic 与编程基准测试（厂商公布数据）上全面超越后者，因此上限档位只作为升级兜底路径，而非起点。同时，$2 / $10 的中端档位（Sonnet 5.5、GPT-6 Sol、GPT-6.1 Sol）在厂商公布的 Agentic Eval 中已足够接近旗舰模型，大多数 Agent 流量可能并不需要 Opus 级别的定价；在将整个集群迁移过去之前，请务必在你自己的任务上加以验证。
@@ -63,8 +63,10 @@ flowchart TD
 | **Claude Opus 5.5** ($4 / $20) | Anthropic 推荐的默认模型。AA v5.0.1 得分 59（v5.0 为 58），在开发者可调用的模型中位居第一（受限访问的 Gemini 4 Carbon 得分为 60）。在 Anthropic 发布表的每一行指标上均击败 Fable 5.1，并在大多数项目上领先 GPT-6 Astra（Terminal-Bench 4.0 在 xhigh 强度下为 66.4% vs 57.9%），不过 Astra 在 AutomationBench（41.4% vs 40.0%）和 Terminal-Bench-Science（64.6% vs 58.7%）上领先；以上均为厂商公布数据。独立评测方面，在 Terminal-Bench 4.0 排行榜位居第一（64.85%，max；tbench.ai，10 月 6 日收录）。缓存读取（Cache Reads）按 0.05x 计费；极速模式（Fast Mode，$8 / $40）已于 10 月 15 日结束研究预览；支持 ZDR | 默认推理强度降至 `medium`；无法禁用思考（thinking）；强制指定 `tool_choice` 会返回 400；头条公布的成绩包含触发安全护栏时回退（Safeguard Fallback）至 Opus 4.8 或 Opus 5 的情况 | 1M / 128K 输出 | Agentic 编程、计算机操控（Computer Use）、高难度生产任务 |
 | **Claude Sonnet 5.5** ($2 / $10) | 在 Anthropic 的 Agentic Eval 中与 Opus 5.5 仅差数分（厂商公布的 Terminal-Bench 4.0 为 70.6%，OSWorld 2.1 部分集为 80.1%）。Terminal-Bench 4.0 排行榜第二（61.82%，max）。AA 得分 54。10 月 7 日起缓存读取降至 0.05x（$0.10）。支持 ZDR | 独立评测中，较低推理强度下与 Opus 的差距拉大（high 强度下 AA 为 41，而 Opus 5.5 为 52）；设置 `thinking: disabled` 返回 400；思考块（Thinking Blocks）与生成它们的账号绑定 | 1M / 128K | Agent 集群、规模化编程、默认对话场景 |
 | **Claude Fable 5.1** ($10 / $50) | Anthropic 的能力上限模型。1M 上下文内维持 $10 / $50 均一价格，缓存读取 0.025x。Terminal-Bench 4.0 排行榜 57.88%（max） | 在 Anthropic 自家表格中已被价格仅为其 40% 的 Opus 5.5 击败；xhigh 强度下 AA 为 50，比 Opus 5.5 低 8 分；默认 30 天数据留存，仅在获批后支持 ZDR | 1M / 128K | 更高推理强度下的 Opus 5.5 仍无法通过你的 Eval 的任务 |
-| **GPT-6 Astra** ($10 / $50) | OpenAI 的能力上限模型。Terminal-Bench 4.0 排行榜 58.18%（max），与 GPT-6.1 Sol 并列，位于 Opus 5.5 与 Sonnet 5.5 之后。单次编程任务的 Token 消耗约为 GPT-5.6 Sol 的三分之一（AA 数据）。AA 得分 57 | 超过 272K 后整次请求按 $20 / $75 计费；不支持 temperature、top_p、logprobs 及 `none` 推理强度；首个在网络安全领域被评为 Critical 的 OpenAI 模型，因此除 Daybreak 项目外漏洞利用相关任务均受限 | 1.05M / 128K | OpenAI 技术栈上的上限任务；Token 效率足以抵消高单价的长周期编程任务。超出 Astra 限制的网络安全任务需转向受限访问的 GPT-6-Cyber（$20 / $100） |
-| **GPT-6.1 Sol** ($2 / $10) | AA 得分 55，仅落后 Astra 2 分而价格只有五分之一，且在 Terminal-Bench 4.0 排行榜上以 58.18% 与 Astra 并列。缓存读取 0.05x。Codex CLI 的默认模型。10 月 8 日起向所有 API 用户开放 Ultrafast 模式（$12 / $60） | 272K 计费悬崖；默认推理强度为 `medium` | 1.05M / 128K | OpenAI 体系下编程与专业工作的默认首选 |
+| **GPT-6.3 Astra** ($8 / $40) | 2026 年 12 月 11 日发布（`gpt-6.3-astra`），以较初代 GPT-6 Astra 降价 20% 的相同费率接替 GPT-6.2 Astra（11 月 17 日）。AA v5.0.2 在 `max` 强度下得分 64（单任务约 $6.13），持久推理配置下得分 63。OpenAI 官方报告 Terminal-Bench 4.1 达 67.3%（单任务 $4.40）、Vals Index v2.3 达 71.7%。新增原生音视频 Token 输入、Persistent Mode（Beta，在 Codex 与 Responses API 中支持最长 24 小时自主执行周期）及 0.05x 缓存读取（$0.40） | 输入超过 272K 后整次请求按 $16 / $60 计费；无 Flex 层级（改用 2 小时优惠 30% / 8 小时优惠 40% 的后台完成窗口） | 1.05M / 128K | OpenAI 技术栈上的上限级推理、数小时长周期自主编程/研究循环、原生音视频多模态任务 |
+| **GPT-6.2 Sol** ($2 / $10) | 2026 年 11 月 17 日发布（`gpt-6.2-sol`），在维持原价不变的前提下接替 6.1 Sol。AA 得分 57（`max`），以 6.3 Astra 四分之一的输入价格追平了 9 月版 GPT-6 Astra 的上限分数；缓存读取 0.05x（$0.10） | 272K 整单计费悬崖（$4 / $15） | 1.05M / 128K | OpenAI 体系下编程与 Agent 集群的生产环境默认首选（与 `gpt-6.1-terra` 及 `gpt-6-luna` 搭配组成路由；官方无 6.2 Terra 或 6.2 Luna） |
+| **GPT-6 Astra** ($10 / $50) | 2026 年 9 月版能力上限模型，现已被定价 $8 / $40 的 GPT-6.2 与 GPT-6.3 Astra 取代。Terminal-Bench 4.0 排行榜 58.18%（max），与 GPT-6.1 Sol 并列，位于 Opus 5.5 与 Sonnet 5.5 之后。单次编程任务的 Token 消耗约为 GPT-5.6 Sol 的三分之一（AA 数据）。AA 得分 57 | 已被新代取代且比 6.3 Astra 贵 25%（$10 / $50 vs $8 / $40，缓存读取 0.1x vs 0.05x）；超过 272K 后整次请求按 $20 / $75 计费；不支持 temperature、top_p、logprobs 及 `none` 推理强度 | 1.05M / 128K | 已锁定版本号的存量部署；新的上限任务建议迁移至 GPT-6.3 Astra。超出 Astra 限制的网络安全任务需转向受限访问的 GPT-6-Cyber（$20 / $100） |
+| **GPT-6.1 Sol** ($2 / $10) | 9 月 29 日发布，已于 11 月 17 日被同价位的 GPT-6.2 Sol 取代。AA 得分 55，在 Terminal-Bench 4.0 排行榜上以 58.18% 与 GPT-6 Astra 并列。缓存读取 0.05x；10 月 8 日起向所有 API 用户开放 Ultrafast 模式（$12 / $60） | 272K 计费悬崖；默认推理强度为 `medium`；相同价格下在 AA 榜单落后 GPT-6.2 Sol 2 分 | 1.05M / 128K | 已锁定版本号的存量部署；新建项目优先选择 GPT-6.2 Sol |
 | **GPT-6.1 Terra** ($1 / $5) | AA 得分 51，仅比 Sonnet 5.5 低 3 分而价格只有其一半。缓存读取 0.05x；提供 `none` 推理强度以适配延迟敏感路径；亦已上线 Bedrock | 10 月 26 日刚发布，除 AA 外的独立评测尚少；默认 `medium` 强度下 AA 为 38，因此头条高分需要消耗 max 强度的 Token；网络安全评级为 Critical；存在 272K 计费悬崖 | 1.05M | OpenAI 中档主力：不需要用到 Sol 的 Agent 集群与通用生产任务 |
 | **GPT-6 Sol / GPT-6 Luna** ($2 / $10; $0.10 / $0.50) | 价格为 GPT-5.6 的一半；Luna 重新拉低了 OpenAI 的入门门槛（AA 28） | 在 9 月 25 日于相同模型 ID 下发布修复前，图像理解能力曾出现退化；GPT-6.1 Sol 同价且缓存读取更便宜 | 1.05M / 128K | Sol：已有存量集成。Luna：路由分发、分类、信息抽取 |
 | **Gemini 4 Argon**（11 月 30 日前 $2 / $10；12 月 1 日起 $4 / $20） | 10 月 13 日正式发布（GA）。原生支持文本、图像、视频、音频和 PDF 输入；支持计算机操控；通过长解码输出最高可达约 1M。AA 得分 50（high） | 12 月 1 日起价格翻倍至与 Opus 5.5 相同的官方标价，但 AA 分数低 8 分；仅支持隐式缓存（Implicit Caching）；默认输出上限 65,536；仅限付费层级 | 输入与输出共享 1M | Google 技术栈上的重度多模态与超长文本生成任务 |

@@ -103,17 +103,17 @@ flowchart TD
 
 | 本指南 | 传统纸质图书 |
 |------------|---------------|
-| 2026 年 11 月最新模型（Claude Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.1、GPT-6 Astra/Sol/Luna、GPT-6.1 Sol/Terra、Gemini 4 Argon、Gemini 3.8 Flash、Grok 4.7、Muse Wonder、Muse Spark 1.3、DeepSeek V4.1-Flash、Mistral Large 4、MiMo-V2.6、GLM-5.3、Kimi K3.1 Pro、Qwen3.8） | 仍停留在 GPT-4 |
+| 2026 年 12 月最新模型（GPT-6.3 Astra、GPT-6.2 Astra/Sol、Claude Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.1、GPT-6.1 Terra/Sol、GPT-6 Astra/Sol/Luna、Gemini 4 Argon、Gemini 3.8 Flash、Grok 4.7、Muse Wonder、Muse Spark 1.3、DeepSeek V4.1-Flash、Mistral Large 4、MiMo-V2.6、GLM-5.3、Kimi K3.1 Pro、Qwen3.8） | 仍停留在 GPT-4 |
 | MCP 规范 2026-07-28、A2A v1.0.1、OpenClaw、Computer Use、全双工语音智能体（Full-Duplex Voice Agents）、Agentic RAG、ColBERT、潜空间推理（Latent Reasoning）、MoE 推理服务（MoE Serving） | 书中完全不存在 |
-| 附带 2026 年 11 月核验日期的真实定价 | 价格早已失真 |
+| 附带 2026 年 11–12 月核验日期的真实定价 | 价格早已失真 |
 | Staff 级面试问答（截至 2026 年 11 月共 193 题，包含语音 AI 专项及近期候选人面经轮次）+ 就业市场趋势 | 只有泛泛而谈的问题 |
 
-**快速模型选型指南（2026 年 11 月）：**
+**快速模型选型指南（2026 年 12 月 OpenAI 模型刷新版）：**
 
-- **智能体编程与高难度生产任务：** Claude Opus 5.5（每 1M Token $4/$20），Anthropic 官方建议客户优先采用的模型；在 `max effort` 设置下，它在 Artificial Analysis Intelligence Index v5.0.1（2026 年 11 月 3 日）中取得 59 分，位居公开可用模型榜首（Gemini 4 Carbon 得分 60，但仅限特定网络防御专家群体使用；GPT-6 Astra 得分 57）。
-- **生产环境默认首选：** $2/$10 价位档，包括 Claude Sonnet 5.5、GPT-6 Sol 和 GPT-6.1 Sol。Sonnet 5.5 的缓存读取价格已于 10 月 7 日降至每 1M Token $0.10，与 GPT-6.1 Sol 持平，因此缓存密集型智能体循环在这两款模型上的成本基本一致。可将智能体集群、对话系统及通用工作负载路由至此档位。Gemini 4 Argon（10 月 13 日正式发布 GA）在 11 月 30 日前按 $2/$10 计费，12 月 1 日起恢复为 $4/$20，且仅支持隐式缓存（Implicit Caching），因此预算应按 $4/$20 核算。
-- **全新中端档位：** GPT-6.1 Terra（$1/$5，10 月 26 日发布）将 $2/$10 档位的价格减半，在指数榜上得分 51，对比 Sonnet 5.5 的 54 分与 GPT-6.1 Sol 的 55 分。在为更大模型付费之前，建议先在稳态流量上对其进行对比评测。
-- **能力上限之选：** Claude Fable 5.1 或 GPT-6 Astra（$10/$50），仅当你的 Eval 结果表明处于 `high effort` 的 Opus 5.5 仍力有不逮时再选用。
+- **智能体编程与高难度生产任务：** Claude Opus 5.5（每 1M Token $4/$20），Anthropic 官方建议客户优先采用的默认模型（在 Artificial Analysis Intelligence Index v5.0.1 中得分 59）；若在 OpenAI 栈追求最高推理上限、原生音视频理解或最长 24 小时自主运行的 Persistent Mode（持久模式），12 月 11 日发布的 **GPT-6.3 Astra**（`gpt-6.3-astra`，$8/$40，缓存读取 $0.40）在 AA v5.0.2（`max`）拿下 **64 分**，价格较初代 GPT-6 Astra（$10/$50）下调 20%。
+- **生产环境默认首选：** $2/$10 价位档，包括 **Claude Sonnet 5.5** 与 11 月 17 日升级的 **GPT-6.2 Sol**（`gpt-6.2-sol`，AA 得分 57，追平了 9 月初代 GPT-6 Astra 的上限得分，缓存读取同为 $0.10 / 0.05x）。可将智能体集群、对话系统及通用工作负载优先路由至此档位。Gemini 4 Argon（10 月 13 日正式发布 GA）自 12 月 1 日起按 $4/$20 计费，且仅支持隐式缓存（Implicit Caching）。
+- **全新中端档位：** GPT-6.1 Terra（$1/$5，10 月 26 日发布）将 $2/$10 档位的价格减半，在指数榜上得分 51（注意 OpenAI 采用非对称版本号演进：当前现役四级梯队为 `gpt-6.3-astra`、`gpt-6.2-sol`、`gpt-6.1-terra` 与 `gpt-6-luna`，官方未发布 6.1/6.2 Luna 或 6.2 Terra）。在为更大模型付费之前，建议先在稳态流量上对其进行对比评测。
+- **能力上限之选：** **GPT-6.3 Astra**（$8/$40）或 **Claude Fable 5.1**（$10/$50），当你的 Eval 结果表明处于 `high effort` 的 Opus 5.5 或 $2/$10 主力模型仍力有不逮时选用。
 - **高并发走量场景：** Claude Haiku 5.5 与 GPT-6 Luna 均为 $0.10/$0.50，但 Haiku 5.5 一旦单个 Prompt 超过 100K Token（缓存读取与写入均计入），整个请求将按 $0.50/$2.50 计费，因此务必保持其 Prompt 简短。Gemini 3.8 Flash 在 12 月 31 日前执行半价 $0.75/$3.75，之后恢复 $1.50/$7.50，预算规划应按目录价计算；DeepSeek V4.1-Flash 适合可调度至非高峰时段的批处理任务，非高峰价格仅为峰值 $0.30/$1.20 的一半。
 - **开源权重模型（Open Weights）：** 月之暗面（Moonshot）于 2026 年 11 月 4 日开源了 Kimi K3.1 Pro 权重（总参数 2.8T，激活参数 104B，自定义许可证），其在指数 v5.0.1 上得分 46，仅落后 Opus 5.5 13 分；紧随其后的开源权重模型是 DeepSeek V4.1-Flash，得分为 33（`max effort`）。截至 11 月 6 日，Artificial Analysis 仍将 K3.1 Pro 标注为闭源模型，因此引用开闭源差距时会出现 13 分或 26 分两种口径，引用时请注明分类标准。当前成熟选择包括 MiMo-V2.6-Pro 和 DeepSeek V4.1-Flash（均为 MIT 协议）、GLM-5.3 以及 Kimi K3；10 月份又新增了 Meta 的 Muse Spark Open 与 Mistral Large 4。使用前请务必阅读许可证条款：GLM-5.3 仅对年收入超过 100 亿美元的 MaaS 运营商增加安全审查要求；Kimi K3、Kimi K3.1 Pro 与 Muse Spark Open 要求年收入超过 2000 万美元的 MaaS 企业签署单独授权协议（其中 K3.1 Pro 在月活用户超 1 亿或月收入超 2000 万美元时还需在界面显著位置标注 "Kimi K3.1-Pro" 署名）；Mistral Large 4 则要求任何 MaaS 商业运营均需取得商业许可证。
 - **切换模型前的避坑提示：** OpenAI 对输入超过 272K Token 的请求会按长上下文费率对整次请求计费，Haiku 5.5 的该阈值为 100K；Anthropic 的 `2026-10-21` API 版本（新版主版本 SDK 默认发送）对所有模型传入任何 `temperature`、`top_p` 或 `top_k` 参数都会直接返回 400 错误，哪怕传的是默认值也不例外；Opus 5.5、Sonnet 5.5 与 Fable/Mythos 5.1 在强制指定 `tool_choice` 时会返回 400 错误，而 Haiku 5.5 虽会接收该参数但会跳过思考过程；此外 Opus 5.5 的默认推理力度为 `medium`，而此前的 Opus 5 默认使用 `high`。
