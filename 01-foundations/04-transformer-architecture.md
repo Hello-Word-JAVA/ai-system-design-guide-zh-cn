@@ -300,7 +300,7 @@ loss = cross_entropy(logits, targets)
 
 与 Llama 相同，但增加了：
 - **滑动窗口注意力（Sliding Window Attention, SWA）**：每一层仅关注 4K 个 token
-- 信息仍可通过堆叠的层向更远处传播（理论感受野随深度增长）
+- 信息仍可通过堆叠的层向更远处传播（理论感受也随深度增长）
 - 后来的 Mistral 版本放弃了纯 SWA；这一思想以滑动窗口层与全局层交替出现的形式得以延续（如 Gemma 2 和 3、gpt-oss，以及 MiMo-V2.6-Pro 等 2026 年模型；见下文）
 
 ### 混合专家（MoE）与混合架构
